@@ -1,6 +1,5 @@
 adwaita-dark
 emacs-pgtk
-fcitx5-theme-wechat
 kanata-bin
 linuxqq
 mu

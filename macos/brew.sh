@@ -1,15 +1,60 @@
 brew tap d12frosted/emacs-plus
 brew install emacs-plus@30 --with-savchenkovaleriy-big-sur-icon --with-xwidgets
-brew install starship eza texlive pngpaste latexindent curl ispell ghostscript
-brew install ffmpeg cmake fzf gnupg dvisvgm
-brew install hugo zsh-autosuggestions zsh-syntax-highlighting jdtls lua maven mpv fastfetch btop node pnpm pandoc pass pass-otp zbar pinentry-mac ripgrep fd tomcat@8 tokei
-brew install --cask ghostty
-brew install hammerspoon iina
-brew install jdtls wget
-brew install luarocks pngpaste
-brew install pipx
-brew install vscode-langservers-extracted
-brew install isort black google-java-format prettier stylua
-brew install redis eza tomcat@9 ice
-brew install mu isync msmtp
-brew install --cask lunar inkscape medis
+
+brew install \
+  black \
+  btop \
+  cmake \
+  curl \
+  dvisvgm \
+  eza \
+  fastfetch \
+  fd \
+  ffmpeg \
+  fzf \
+  ghostscript \
+  gnupg \
+  google-java-format \
+  hammerspoon \
+  hugo \
+  ice \
+  iina \
+  ispell \
+  isort \
+  isync \
+  jdtls \
+  latexindent \
+  lua \
+  luarocks \
+  maven \
+  mpv \
+  msmtp \
+  mu \
+  node \
+  pandoc \
+  pass \
+  pass-otp \
+  pinentry-mac \
+  pipx \
+  pngpaste \
+  pnpm \
+  prettier \
+  redis \
+  ripgrep \
+  starship \
+  stylua \
+  texlive \
+  tokei \
+  tomcat@8 \
+  tomcat@9 \
+  vscode-langservers-extracted \
+  wget \
+  zbar \
+  zsh-autosuggestions \
+  zsh-syntax-highlighting
+
+brew install --cask \
+  ghostty \
+  inkscape \
+  lunar \
+  medis

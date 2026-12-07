@@ -29,9 +29,10 @@ macos/
 ```bash
 cp -a ~/repos/dotfiles/macos/.config/. ~/.config/
 cp -a ~/repos/dotfiles/macos/.hammerspoon ~/.hammerspoon
+cp -a ~/repos/dotfiles/macos/.gnupg ~/.gnupg && chmod 700 ~/.gnupg
+cp -a ~/repos/dotfiles/macos/.m2 ~/.m2
+cp -a ~/repos/dotfiles/macos/{.zshrc,.gitconfig,.vimrc,.mbsyncrc,.msmtprc} ~/
 ```
-
-Moshi 等 SSH 客户端传入 `TERM=xterm-ghostty` 时，`.zshrc` 会将其改为 `xterm-256color`，使用 macOS 自带的终端定义。更新配置后重新连接，或执行 `exec zsh`。
 
 ## Arch
 
@@ -60,7 +61,7 @@ umask 077
 pass show noctalia/storage-key > ~/.local/state/noctalia/storage.key
 
 # 系统文件逐个安装，保留仓库里的权限，不整目录覆盖 /etc。
-cd ~/dotfiles/arch && git ls-files etc usr | grep -v README | while read -r f; do
+cd ~/dotfiles/arch && git ls-files etc usr | while read -r f; do
   sudo install -Dm"$(stat -c %a "$f")" "$f" "/$f"
 done
 ```
@@ -95,7 +96,7 @@ done
    ```
 
 3. 从私有仓库恢复 GPG 私钥，再按“部署”复制配置。`pass` 依赖这把私钥。
-4. sing-box 的私有订阅地址 `/etc/sing-box/profile-url` 不在仓库里，需要单独恢复（见 `arch/etc/sing-box/README.org`）。
+4. sing-box 的路由与规则由私有 Cloudflare Worker 维护，本机只保存订阅地址 `/etc/sing-box/profile-url`（权限 `0600`，不入库），重装后需单独恢复。
 5. 启用系统服务：
 
    ```bash
@@ -121,20 +122,13 @@ done
 
 ### 按键
 
-- `Tab` + 字母：启动、聚焦或隐藏绑定的应用；`Tab` + 数字：切到未绑定的已打开应用（[keydock](https://github.com/LuciusChen/keydock)）。
-- `Tab+;` + `h`/`l`/`k`/`j`：贴左、贴右、最大化、居中；`Tab+[`/`]`：把窗口移到桌面 1/2。
-- `Super+`` `：切换同一应用的其他窗口，可以跨桌面。
-- 按住 `Tab`、`;` 或 `Super`：显示这一层的键位图。
+按住 `Tab`、`;` 或 `Super` 会通过 [keydock](https://github.com/LuciusChen/keydock) 显示当前层的键位图；应用绑定在 `~/.config/keydock/config.toml`。
 
-应用绑定在 `~/.config/keydock/config.toml`。改了 `rc.xml` 的 `Super` 快捷键，要同步改 kanata 的 `super` 层和 keydock 的提示文字。kanata 用 `kanata-bin` 的 `kanata_cmd_allowed` 运行命令。
+改了 `rc.xml` 的 `Super` 快捷键，要同步改 `kanata` 的 `super` 层和 `keydock` 的提示文字。
 
 ### 深浅色
 
 状态栏的主题按钮或 `noctalia msg theme-mode-toggle` 切换整个桌面，Emacs、Fcitx5 和 Firefox 跟随系统。
 
 - 手动设置：Firefox 启用 “System theme — auto”，Dark Reader 设为跟随系统；登录界面需要时运行 `noctalia greeter-sync`。
-- 配色抄自 [Ashen](https://github.com/LuciusChen/ashen)，改了要同步 `Ashen.json` 和两个 OriHope 主题。终端的浅色背景故意和 Emacs 差一级，让终端里的 Emacs 不透明。
-
-### 微信
-
-`Tab+W` 和菜单入口都通过 `labwc/scripts/wechat-launch` 以原生 Wayland 启动，各项设置的原因见脚本注释。
+- 配色抄自 [Ashen](https://github.com/LuciusChen/ashen)，改了要同步 `Ashen.json` 和两个 OriHope 主题。

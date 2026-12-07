@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Fetch and validate the sing-box profile built by the private Cloudflare Worker.
+# Triggered at boot and every 6h by sing-box-profile-update.timer.
+# /etc/sing-box/profile-url holds the private HTTPS URL (mode 0600, untracked).
 set -Eeuo pipefail
 
 readonly PROFILE_URL_FILE="${PROFILE_URL_FILE:-/etc/sing-box/profile-url}"

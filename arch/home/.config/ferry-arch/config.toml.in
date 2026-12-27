@@ -1,0 +1,55 @@
+[server]
+listen_addr = "${TAILSCALE_IP}:3389"
+desktop_session = "on-connect"
+release_when_idle = true
+unlock_on_sign_in = false
+
+[security]
+# Lamco 1.4.6 uses CredSSP for NLA. No separate PAM login.
+security_mode = "hybrid"
+auth_method = "none"
+cert_path = "${HOME}/.config/ferry-arch/cert.pem"
+key_path = "${HOME}/.config/ferry-arch/key.pem"
+
+[security.credssp_credentials]
+username = "${USER}"
+
+[video]
+target_fps = 45
+
+[video_pipeline.processor]
+target_fps = 45
+
+[performance.adaptive_fps]
+max_fps = 45
+
+[performance.latency]
+mode = "interactive"
+
+[egfx]
+codec = "avc420"
+h264_bitrate = 8500
+
+[egfx.encoding_adaptation]
+base_bitrate_kbps = 8500
+max_bitrate_kbps = 16000
+
+[hardware_encoding]
+enabled = false
+
+[display]
+allow_resize = false
+resize_drives_output_mode = false
+frame_transform = "none"
+
+[audio_input]
+enabled = false
+
+[clipboard]
+file_transfer_mode = "staging"
+
+[logging]
+metrics = false
+
+[monitoring]
+enabled = false

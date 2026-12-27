@@ -120,6 +120,24 @@ done
 12. 登录界面用 [noctalia-greeter](https://github.com/LuciusChen/noctalia-greeter) 的 `fix/initial-configure-scale` 分支（首帧带上缩放、光标居中后才显示）：`meson setup build --buildtype=release && meson compile -C build`，再把 `build/noctalia-greeter-compositor` 装到 `/usr/local/bin`。greetd 的配置通过 `NOCTALIA_GREETER_COMPOSITOR_BIN` 指向它，上游合并后可去掉这一步。
 13. 用 `fprintd-enroll` 重新录入指纹。
 
+### Ferry 远程桌面（可选）
+
+部署 `arch/home` 后，将 [Lamco 1.4.6](https://github.com/lamco-admin/lamco-rdp-server/releases/tag/v1.4.6) 的 amd64 包里的 `usr/bin/lamco-rdp-server` 解到 `~/.local/lib/ferry-arch/bin/`，保留执行权限。需要 `openh264`。模板只存非默认项，升级时可复查[硬编](https://github.com/lamco-admin/lamco-rdp-server/issues/93)和[监控](https://github.com/lamco-admin/lamco-rdp-server/issues/91)的临时设置。
+
+在 labwc 登录后连接 Tailscale，首次恢复时生成本机证书并设置独立的 NLA 密码。密钥和凭据不入库。
+
+```bash
+cd ~/.config/ferry-arch
+umask 077
+ip=$(tailscale ip -4)
+TAILSCALE_IP="$ip" envsubst < config.toml.in > config.toml
+openssl req -x509 -newkey rsa:3072 -nodes -days 730 -subj "/CN=$(hostnamectl hostname)" \
+  -addext "subjectAltName=IP:$ip" -keyout key.pem -out cert.pem
+XDG_DATA_HOME="$HOME/.local/share/ferry-arch" ~/.local/lib/ferry-arch/bin/lamco-rdp-server -c "$PWD/config.toml" --set-nla-password
+systemctl --user daemon-reload
+systemctl --user start ferry-rdp.service
+```
+
 ### 按键
 
 按住 `Tab`、`;` 或 `Super` 会通过 [keydock](https://github.com/LuciusChen/keydock) 显示当前层的键位图；应用绑定在 `~/.config/keydock/config.toml`。

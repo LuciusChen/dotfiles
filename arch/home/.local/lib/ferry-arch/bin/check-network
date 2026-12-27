@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+ip=$(tailscale ip -4)
+test -n "$ip"
+grep -Fxq "listen_addr = \"$ip:3389\"" "$HOME/.config/ferry-arch/config.toml"

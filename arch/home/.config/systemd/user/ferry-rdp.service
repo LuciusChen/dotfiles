@@ -1,0 +1,20 @@
+[Unit]
+Description=Ferry on labwc (Lamco RDP, NLA over Tailscale)
+PartOf=labwc-session.target graphical-session.target
+After=graphical-session-pre.target
+StartLimitIntervalSec=0
+
+[Service]
+Environment=XDG_DATA_HOME=%h/.local/share/ferry-arch
+UMask=0077
+ExecStartPre=%h/.local/lib/ferry-arch/bin/check-network
+ExecStartPre=/usr/bin/grep -Fxq 'security_mode = "hybrid"' %h/.config/ferry-arch/config.toml
+ExecStart=%h/.local/lib/ferry-arch/bin/lamco-rdp-server -c %h/.config/ferry-arch/config.toml
+Restart=on-failure
+RestartSec=15s
+TimeoutStopSec=8s
+NoNewPrivileges=yes
+LimitCORE=0
+
+[Install]
+WantedBy=labwc-session.target

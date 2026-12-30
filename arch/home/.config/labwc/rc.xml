@@ -6,7 +6,6 @@
     <adaptiveSync>no</adaptiveSync>
     <allowTearing>no</allowTearing>
     <autoEnableOutputs>yes</autoEnableOutputs>
-    <xwaylandPersistence>yes</xwaylandPersistence>
   </core>
 
   <placement>

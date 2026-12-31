@@ -13,7 +13,6 @@ ExecStart=%h/.local/lib/ferry-arch/bin/lamco-rdp-server -c %h/.config/ferry-arch
 Restart=on-failure
 RestartSec=15s
 TimeoutStopSec=8s
-NoNewPrivileges=yes
 LimitCORE=0
 
 [Install]
